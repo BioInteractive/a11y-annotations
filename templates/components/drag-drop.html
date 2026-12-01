@@ -54,7 +54,7 @@
                           <p>Below is a list of WCAG success criteria requirements and accessibility considerations:</p>
 
                           <ul class="fancy-checklist">
-                            <li><strong>Proper Use of ARIA Roles and Properties:</strong> Implement appropriate ARIA attributes for draggable items and drop targets (e.g., <code>aria-grabbed</code>, <code>aria-dropeffect</code>) to clearly indicate their state.
+                            <li><strong>Keyboard Pattern with Announcements:</strong> Give draggable items a keyboard pattern to pick up, move, drop, and cancel, and announce each step in a live region. Do not use <code>aria-grabbed</code> or <code>aria-dropeffect</code>. Both are deprecated in WAI-ARIA 1.1 and screen readers do not support them consistently.
                               <a href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html" target="_blank">4.1.2 Name, Role, Value</a>
                             </li>
                             <li><strong>Keyboard Navigation:</strong> Ensure drag and drop operations are fully operable via keyboard, allowing users to initiate, move, and drop items without relying on a mouse.
@@ -69,16 +69,17 @@
                             <li><strong>Focus Visibility:</strong> Ensure that focus indicators remain visible on draggable elements and drop zones throughout the interaction.
                               <a href="https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html" target="_blank">2.4.7 Focus Visible</a>
                             </li>
-                            <li><strong>ARIA Drag and Drop Best Practices:</strong> Follow the current W3C recommendations for drag and drop states and properties to ensure consistent behavior and accessibility.
-                              <a href="https://www.w3.org/TR/aria-role/states_and_properties#attrs_dragdrop" target="_blank">ARIA States and Properties</a>, 
-                              <a href="https://www.w3.org/TR/aria-state/#dragdrop" target="_blank">ARIA State: Drag and Drop</a>
+                            <li><strong>Deprecated ARIA Attributes:</strong> <code>aria-grabbed</code> and <code>aria-dropeffect</code> were deprecated in WAI-ARIA 1.1. Convey the grabbed state and drop position with visible styling and live region announcements instead.
+                              <a href="https://www.w3.org/TR/wai-aria-1.1/#aria-grabbed" target="_blank">WAI-ARIA 1.1: aria-grabbed (deprecated)</a>
                             </li>
                           </ul>                                                    
                                                               
                           <h3 id="drag-and-drop-heading">Drag and Drop Example</h3>
+                          <!-- Visible keyboard instructions, referenced by each item with aria-describedby -->
+                          <p id="drag-instructions">To reorder with a keyboard, press Space or Enter to pick up an item. Use the Up and Down Arrow keys to move it. Press Space or Enter to drop it, or Escape to cancel.</p>
                           <div id="drag-drop-container" role="application" aria-labelledby="drag-and-drop-heading">
                             <ul id="draggable-list" role="list">
-                              <li id="item1" role="listitem" tabindex="0" draggable="true" aria-grabbed="false">
+                              <li id="item1" role="listitem" tabindex="0" draggable="true" aria-describedby="drag-instructions">
                                 <span class="drag-icon" aria-hidden="true">
                                   <!-- Simple grip icon -->
                                   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -90,7 +91,7 @@
                                 </span>
                                 Item 1
                               </li>
-                              <li id="item2" role="listitem" tabindex="0" draggable="true" aria-grabbed="false">
+                              <li id="item2" role="listitem" tabindex="0" draggable="true" aria-describedby="drag-instructions">
                                 <span class="drag-icon" aria-hidden="true">
                                   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                                     <circle cx="4" cy="4" r="1.5"></circle>
@@ -101,7 +102,7 @@
                                 </span>
                                 Item 2
                               </li>
-                              <li id="item3" role="listitem" tabindex="0" draggable="true" aria-grabbed="false">
+                              <li id="item3" role="listitem" tabindex="0" draggable="true" aria-describedby="drag-instructions">
                                 <span class="drag-icon" aria-hidden="true">
                                   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                                     <circle cx="4" cy="4" r="1.5"></circle>
@@ -112,7 +113,7 @@
                                 </span>
                                 Item 3
                               </li>
-                              <li id="item4" role="listitem" tabindex="0" draggable="true" aria-grabbed="false">
+                              <li id="item4" role="listitem" tabindex="0" draggable="true" aria-describedby="drag-instructions">
                                 <span class="drag-icon" aria-hidden="true">
                                   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                                     <circle cx="4" cy="4" r="1.5"></circle>
@@ -130,12 +131,12 @@
                           <!-- End Example -->
                           <section id="drag-drop-example-explanation">
                             <p>
-                              This example demonstrates an accessible drag-and-drop pattern that works seamlessly for mouse, touch, and keyboard users. Each list item is made draggable and includes a grip icon to visually indicate its functionality. Users can click and drag items with a mouse or use keyboard controls—pressing Enter or Space to pick up an item and using the Arrow keys to reposition it. Additionally, live region announcements ensure that state changes are clearly communicated to users relying on assistive technologies.
+                              This example demonstrates an accessible drag-and-drop pattern that works seamlessly for mouse, touch, and keyboard users. Each list item is made draggable and includes a grip icon to visually indicate its functionality. Users can click and drag items with a mouse, or use the keyboard: Space or Enter picks up an item, the Up and Down Arrow keys move it, Space or Enter drops it, and Escape cancels. Live region announcements give the item name and position at each step for users relying on assistive technologies.
                             </p>
                             <h3>Example Explanation</h3>
                             <h4>HTML</h4>
                             <p>
-                              Each list item is given <code>draggable="true"</code>, a role of <code>listitem</code>, and a tabindex so that keyboard users can focus on them. A small SVG grip icon indicates that the item is draggable.
+                              Each list item is given <code>draggable="true"</code>, a role of <code>listitem</code>, and a tabindex so that keyboard users can focus on them. Each item also uses <code>aria-describedby</code> to point to the visible keyboard instructions. A small SVG grip icon indicates that the item is draggable. The example does not use <code>aria-grabbed</code> or <code>aria-dropeffect</code>, which are deprecated.
                             </p>
                             <h4>CSS</h4>
                             <p>
@@ -146,14 +147,14 @@
                               <strong>Mouse/Pointer:</strong> Standard drag events allow items to be moved using a mouse or touch (via pointer events).
                             </p>
                             <p>
-                              <strong>Keyboard:</strong> When a list item is focused, pressing Enter or Space toggles the "keyboard drag" mode. While in drag mode, the Up and Down arrow keys reposition the item within the list. An ARIA live region announces each action, ensuring that users with assistive technologies are informed of every change.
+                              <strong>Keyboard:</strong> When a list item is focused, pressing Enter or Space picks it up. While it is picked up, the Up and Down Arrow keys move it one position at a time, and focus stays on the item. Enter or Space drops it, and Escape returns it to where it started. Tabbing away drops the item where it is. An ARIA live region announces each step with the item name and position, for example "Item 2 moved to position 3 of 4."
                             </p>
                             <h4>Screen Reader Compatibility Note</h4>
                             <p>
                               During testing, we discovered that keyboard functionality for screen reader users (particularly with NVDA and JAWS) was blocked due to the screen reader intercepting keypresses like Space and Arrow keys. This prevented users from interacting with the component using the keyboard while the screen reader was active.
                             </p>
                             <p>
-                              To resolve this, we applied <code>role="application"</code> to the drag-and-drop region. This instructs screen readers to suspend their virtual cursor mode and hand control of the keyboard back to the web application. As a result, the intended keyboard interactions—Space to enter drag mode, Arrow keys to reorder items, and Escape to cancel—now function correctly for screen reader users.
+                              To resolve this, we applied <code>role="application"</code> to the drag-and-drop region. This instructs screen readers to suspend their virtual cursor mode and hand control of the keyboard back to the web application. As a result, the intended keyboard interactions (Space to pick up, Arrow keys to reorder items, and Escape to cancel) now function correctly for screen reader users.
                             </p>
                             <p>
                               <strong>Important:</strong> Use <code>role="application"</code> carefully and only on the drag-and-drop container. Be sure to provide clear screen reader instructions (e.g., using an <code>aria-describedby</code> hint or persistent live region) and test thoroughly across NVDA, JAWS, and VoiceOver to avoid breaking screen reader navigation elsewhere on the page.
@@ -180,17 +181,17 @@
                                   <td><code>&lt;li&gt;</code> (or similar)</td>
                                   <td>Enables the element to be moved using drag and drop interactions.</td>
                                 </tr>
-                                <tr data-test-id="aria-grabbed">
-                                  <td>Draggable State</td>
-                                  <th scope="row"><code>aria-grabbed="false"</code></th>
+                                <tr data-test-id="aria-describedby">
+                                  <td>Keyboard Instructions</td>
+                                  <th scope="row"><code>aria-describedby="drag-instructions"</code></th>
                                   <td><code>&lt;li&gt;</code></td>
-                                  <td>Indicates whether an element is currently grabbed (<code>true</code>) or not (<code>false</code>) during a drag operation.</td>
+                                  <td>Connects each draggable item to the visible keyboard instructions so screen readers announce them on focus.</td>
                                 </tr>
-                                <tr data-test-id="aria-dropeffect">
-                                  <td>Drop Target</td>
-                                  <th scope="row"><code>aria-dropeffect="move"</code></th>
-                                  <td><code>&lt;ul&gt;</code> or container element</td>
-                                  <td>Indicates the intended drag action (e.g., move) when an element is dropped on the target.</td>
+                                <tr data-test-id="role-application">
+                                  <td>Keyboard Region</td>
+                                  <th scope="row"><code>role="application"</code></th>
+                                  <td>Container <code>&lt;div&gt;</code></td>
+                                  <td>Lets screen readers pass Space, Enter, Arrow, and Escape keys to the component. Use only on the drag and drop container.</td>
                                 </tr>
                                 <tr data-test-id="tabindex">
                                   <td>Keyboard Focus</td>
@@ -280,19 +281,20 @@
                                 <p><strong><em>Developer</em></strong></p>
                                 <h4>Draggable Items</h4>
                                 <ul>
-                                  <li>Elements must have <code>draggable="true"</code> and be assigned appropriate ARIA roles (e.g., <code>role="listitem"</code>), with a visible grip icon indicating movability.</li>
-                                  <li>Include <code>aria-grabbed</code> to reflect whether the element is currently being dragged.</li>
-                                  <li>Ensure items are focusable via <code>tabindex="0"</code> to support keyboard navigation.</li>
-                                </ul>
-                                <h4>Drop Targets</h4>
-                                <ul>
-                                  <li>Drop zones should be clearly indicated and use ARIA states to reflect when an item is hovering over them.</li>
-                                  <li>Implement ARIA live regions to announce drag start, movement, and drop events for dynamic feedback.</li>
+                                  <li>Each item has <code>draggable="true"</code>, <code>tabindex="0"</code>, and an appropriate role (e.g., <code>role="listitem"</code>), with a visible grip icon indicating movability.</li>
+                                  <li>Each item points to visible keyboard instructions with <code>aria-describedby</code>.</li>
+                                  <li>Do not use <code>aria-grabbed</code> or <code>aria-dropeffect</code>. Both are deprecated in WAI-ARIA 1.1.</li>
                                 </ul>
                                 <h4>Keyboard Interaction</h4>
                                 <ul>
-                                  <li>Implement keyboard controls so that users can press Enter/Space to pick up or drop an item and use the Arrow keys to reposition it.</li>
-                                  <li>Ensure focus indicators are prominent and meet contrast requirements.</li>
+                                  <li>Space or Enter picks up the focused item.</li>
+                                  <li>The Up and Down Arrow keys move the item one position at a time.</li>
+                                  <li>Space or Enter drops the item. Escape cancels and returns it to its starting position.</li>
+                                  <li>Focus stays on the moving item, with a visible focus indicator that meets contrast requirements.</li>
+                                </ul>
+                                <h4>Announcements</h4>
+                                <ul>
+                                  <li>A live region announces each step with the item name and position, for example "Item 2 grabbed, position 2 of 4," "moved to position 3 of 4," "dropped at position 3 of 4," and "move canceled."</li>
                                 </ul>
                               </div>
                               <div>
@@ -322,7 +324,7 @@
                     <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
                       <div class="accordion-body">
                         <p class="mb-3">
-                          Accessible drag-and-drop implementations must support both keyboard and assistive technology users. Developers should ensure draggable elements are keyboard-focusable, programmatically labeled, and provide live updates on state changes as users interact with the interface.
+                          Accessible drag-and-drop implementations support both keyboard and assistive technology users. Developers should ensure draggable elements are keyboard-focusable, programmatically labeled, and provide live updates on state changes as users interact with the interface.
                         </p>
 
                         <hr class="my-4">
@@ -333,45 +335,53 @@
                         <div class="p-3 border rounded bg-light">
 <pre class="language-html">
   <code class="language-html">
-  &lt;ul role="list"&gt;
-    &lt;li
-      role="listitem"
-      tabindex="0"
-      aria-grabbed="false"
-      draggable="true"
-    &gt;
-      Item 1
-    &lt;/li&gt;
-    &lt;li
-      role="listitem"
-      tabindex="0"
-      aria-grabbed="false"
-      draggable="true"
-    &gt;
-      Item 2
-    &lt;/li&gt;
-  &lt;/ul&gt;
+  &lt;p id="drag-instructions"&gt;
+    Press Space or Enter to pick up an item. Use the Up and Down
+    Arrow keys to move it. Press Space or Enter to drop it,
+    or Escape to cancel.
+  &lt;/p&gt;
 
-  &lt;div aria-live="assertive" class="visually-hidden"&gt;
-    Item moved to position 2
+  &lt;div role="application" aria-labelledby="drag-and-drop-heading"&gt;
+    &lt;ul role="list"&gt;
+      &lt;li
+        role="listitem"
+        tabindex="0"
+        draggable="true"
+        aria-describedby="drag-instructions"
+      &gt;
+        Item 1
+      &lt;/li&gt;
+      &lt;li
+        role="listitem"
+        tabindex="0"
+        draggable="true"
+        aria-describedby="drag-instructions"
+      &gt;
+        Item 2
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;div aria-live="assertive" class="visually-hidden"&gt;
+      Item 1 moved to position 2 of 2.
+    &lt;/div&gt;
   &lt;/div&gt;
   </code>
 </pre>
                           </div>
 
-                          <p class="mt-2"><strong>Tip:</strong> Be sure to dynamically update <code>aria-grabbed</code> and live regions as the user interacts with the list.</p>
+                          <p class="mt-2"><strong>Tip:</strong> Update the live region on every pick up, move, drop, and cancel. Include the item name and its new position so screen reader users know where the item is.</p>
 
                           <hr class="my-4">
 
                           <h3 id="dnd-dev-notes" class="h4">Key Developer Considerations</h3>
                           <ul>
                             <li><strong>Draggable Markup:</strong> Apply <code>draggable="true"</code> and <code>tabindex="0"</code> to each draggable item. Use <code>role="listitem"</code> or a custom role if appropriate.</li>
-                            <li><strong>State Indicators:</strong> Dynamically update <code>aria-grabbed="true"</code> when an item is picked up, and <code>aria-grabbed="false"</code> when dropped or canceled.</li>
-                            <li><strong>Drop Targets:</strong> Use ARIA or visually hidden text to indicate valid drop targets and update their state on hover or keyboard movement.</li>
+                            <li><strong>State Indicators:</strong> Show the picked-up state with visible styling, and announce it in the live region. Do not use <code>aria-grabbed</code>, which is deprecated.</li>
+                            <li><strong>Drop Targets:</strong> Highlight the drop position visually during a drag, and describe the new position in the live region announcement.</li>
                             <li><strong>Live Regions:</strong> Use <code>aria-live="assertive"</code> to announce state changes such as "Item moved to position 2."</li>
-                            <li><strong>Keyboard Support:</strong> Enable <kbd>Space</kbd> or <kbd>Enter</kbd> to toggle drag mode and <kbd>Arrow Up</kbd>/<kbd>Arrow Down</kbd> to move items. Ensure focus remains on the active item.</li>
-                            <li><strong>Focus Management:</strong> Ensure users always know which item is selected and where it will be dropped. Focus indicators must remain visible throughout the interaction.</li>
-                            <li><strong>ARIA Roles:</strong> Use <code>aria-grabbed</code> and <code>aria-dropeffect</code> (optional) for assistive technology support. Ensure semantic clarity of source and target elements.</li>
+                            <li><strong>Keyboard Support:</strong> Enable <kbd>Space</kbd> or <kbd>Enter</kbd> to pick up and drop, <kbd>Arrow Up</kbd>/<kbd>Arrow Down</kbd> to move items, and <kbd>Escape</kbd> to cancel. Ensure focus remains on the active item.</li>
+                            <li><strong>Focus Management:</strong> Ensure users always know which item is selected and where it will be dropped. Focus indicators remain visible throughout the interaction.</li>
+                            <li><strong>Instructions:</strong> Provide visible keyboard instructions and connect each item to them with <code>aria-describedby</code>. Do not use <code>aria-grabbed</code> or <code>aria-dropeffect</code>.</li>
                             <li><strong>Testing:</strong> Test with screen readers, keyboard-only navigation, mouse, and touch. Validate dynamic changes are announced and interactions are consistent across input methods.</li>
                           </ul>
                         </div>
@@ -394,7 +404,7 @@
                             <li><a href="https://www.tpgi.com/the-road-to-accessible-drag-and-drop-part-2/" target="_blank">TPGI: The Road to Accessible Drag and Drop (Part 2)</a></li>
                             <li><a href="https://www.tpgi.com/the-road-to-accessible-drag-and-drop-part-3/" target="_blank">TPGI: The Road to Accessible Drag and Drop (Part 3)</a></li>
                             <li><a href="https://salesforce-ux.github.io/dnd-a11y-patterns/#/?_k=ymrhvz" target="_blank">Salesforce UX: Accessible Drag and Drop Patterns</a></li>
-                            <li><a href="https://www.w3.org/TR/aria-role/states_and_properties#attrs_dragdrop" target="_blank">W3C ARIA: Drag and Drop States and Properties</a></li>
+                            <li><a href="https://www.w3.org/TR/wai-aria-1.1/#aria-grabbed" target="_blank">W3C WAI-ARIA 1.1: aria-grabbed (deprecated)</a></li>
                           </ul>
                         </div>                        
                       </div>
