@@ -751,7 +751,7 @@ $(document).ready(function() {
         },        
         {
           title: "Sensory Characteristics",
-          url: "/a11y-annotations/templates/general/structure/sensory-characterists.html",
+          url: "/a11y-annotations/templates/general/structure/sensory-characteristics.html",
           description: "Ensure that instructions for interacting with content do not rely solely on sensory characteristics such as shape, size, visual location, orientation, or sound.",
           content: "The Sensory Characteristics guideline ensures that instructions are inclusive and do not rely solely on sensory cues like shape, size, color, or location. Instructions should use descriptive text to complement sensory information. Programmatically determinable descriptions and accessible names should be provided using semantic HTML and ARIA attributes. Relying solely on visual or sensory characteristics can create barriers for users with vision impairments, cognitive disabilities, or those relying on assistive technologies.",
           wcagCriteria: [
@@ -765,9 +765,9 @@ $(document).ready(function() {
           title: 'Target Size',
           url: '/a11y-annotations/templates/general/interactives/touch-target.html',
           description: 'Ensure sufficient target size for touch interactions.',
-          content: 'Touch targets must be at least 24 by 24 CSS pixels to meet WCAG 2.5.8, with a recommended size of 44 by 44 for better accessibility. Ensure spacing between targets to prevent accidental taps.',
+          content: 'Make touch targets at least 44 by 44 CSS pixels (HHMI best practice). WCAG 2.1 AA has no target size criterion. Ensure spacing between targets to prevent accidental taps.',
           wcagCriteria: [
-              { id: '2.5.8', description: 'Target Size - The target size for pointer inputs must be at least 24x24 CSS pixels, with 44x44 CSS pixels recommended as a best practice.' }
+              { id: '2.5.5', description: 'Target Size (WCAG 2.1 Level AAA, referenced by HHMI best practice) - Targets for pointer inputs are at least 44 by 44 CSS pixels.' }
           ]
         },
         {
