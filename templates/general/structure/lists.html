@@ -177,7 +177,7 @@
                         <div class="accordion-body">
                           <ol role="list">
                             <li>Use this <a target="_blank" href="https://www.figma.com/file/txsKugjRb6ALXDK4uKGcp1/A11y-Annotation-Kit---HHMI?type=design&node-id=0-1&mode=design&t=c6seYgq1nqTYby7h-0">A11y Annotation Kit</a>.</li>
-                            <li>Identify all text the is grouped and styled as lists.</li>
+                            <li>Identify all text that is grouped and styled as lists.</li>
                             <li>Decide which list type would be most appropriate by the text content.</li>
                             <li>Add a sticky note annotation by copying and pasting to define text as a list and indicate the correct list type.</li>
                             <li>For nested lists use additional tags to tag each nested list with the correct list type individually.</li>
@@ -187,6 +187,23 @@
                             <li><img src="/assets/images/ol.png" alt="ordered list annotation tag"></li>
                             <li><img src="/assets/images/dl.png" alt="definition list annotation tag"></li>
                           </ul>
+                          <div class="d-inline-block border border-dark p-2 rounded">
+                            <div class="d-flex flex-row">
+                              <div class="text-to-copy">
+                                <h3>List</h3>
+                                <ul role="list">
+                                  <li>Text grouped and styled as a list uses list markup (ul, ol or dl) that matches its content.</li>
+                                  <li>Nested lists are marked up as their own list inside the parent list item.</li>
+                                  <li>Bullets and numbers come from list markup, not typed characters.</li>
+                                </ul>
+                              </div>
+                              <div>
+                                  <button class="ml-1r btn copy-btn">
+                                    <i class="bi bi-clipboard-heart-fill" aria-hidden="true"></i> Copy
+                                  </button>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
