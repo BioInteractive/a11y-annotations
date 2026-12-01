@@ -213,19 +213,19 @@
                                 <p><strong><em>Developer</em></strong></p>
                                 <h4>Disclosure Button</h4>
                                 <ul>
-                                  <li>Button is in a <code>&lt;button&gt;</code> element or the element used such as a <code>&lt;div&gt;</code> has <code>role="button"</code> and <code>tabindex="0"</code> as an equivalent with keyboard event handlers ensuring equal functionality for mouse, keyboard and touch users.</li>
-                                  <li>Buttons have an accessible name. Use text content, img alt, aria-label, aria-labelledby or add sr-only text.</li>
-                                  <li>Has toggling <code>aria-expanded="true/false"</code> depending on expanded/collapsed states.</li>
+                                  <li>Button must be in a <code>&lt;button&gt;</code> element or the element used such as a <code>&lt;div&gt;</code> must have <code>role="button"</code> and <code>tabindex="0"</code> as an equivalent with keyboard event handlers ensuring equal functionality for mouse, keyboard and touch users.</li>
+                                  <li>Buttons must have an accessible name. Use text content, img alt, aria-label, aria-labelledby or add sr-only text.</li>
+                                  <li>Must have toggling <code>aria-expanded="true/false"</code> depending on expanded/collapsed states.</li>
                                   <li>Should have <code>aria-controls</code> attribute equal to the ID of the panel of the element it controls.</li>
-                                  <li>Collapses when focus leaves if the component is covering other meaningful content in an expanded state.</li>
+                                  <li>Must collapse when focus leaves if the component is covering other meaningful content in an expanded state.</li>
                                   <li>Should be dismissible with ESC key if covering other meaningful content in an expanded state.</li>
                                   <li>Icon is visually meaningful and should maintain a 3:1 contrast ratio with the background and should be programmatically hidden for screen reader users with <code>aria-hidden="true"</code></li>
                                 </ul>
                                 <h4>Disclosure Panel</h4>
                                 <ul>
-                                  <li>Has toggling visibility with <code>display:none;</code> or <code>visibility:hidden;</code> depending on expanded/collapsed states. 
+                                  <li>Must have toggling visibility with <code>display:none;</code> or <code>visibility:hidden;</code> depending on expanded/collapsed states. 
                                     This is to ensure it is not detectable by assistive technology when in a collapsed state.</li>
-                                  <li>Has a unique ID for the button's aria-controls attribute, if the attribute is present.</li>
+                                  <li>Must have a unique ID for the button's aria-controls attribute, if the attribute is present.</li>
                                 </ul>
                               </div>
                               <div>
