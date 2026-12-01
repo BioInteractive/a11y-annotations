@@ -167,7 +167,7 @@
                                   <li><strong>Cleanup Text:</strong> Use <code>setTimeout</code> to clear the text from the live region after it has been announced, ensuring the region is ready for the next update.</li>
                                 </ul>
                                 <h4>Option Three: Move focus to the newly revealed content</h4>
-                                <p>Must use this one if content insert before triggering element</p>                                
+                                <p>Use this one if content is inserted before the triggering element</p>                                
                                 <ul>
                                   <li><strong>Focus Management:</strong> When dynamic content is revealed, temporarily shift focus to this new content by adding <code>tabindex="-1"</code> to the element or element's container, ensuring that assistive technologies can properly announce the updates.</li>
                                   <li><strong>Screen Reader Announcements:</strong> This focus shift ensures that the content of the newly revealed area is announced by screen readers, aiding in better navigation and understanding of the content changes.</li>

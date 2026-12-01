@@ -296,7 +296,7 @@
                                 <h4>Dialog name, role and value:</h4>
                                 <ul>
                                   <li>Must have <code>role="dialog"</code> on the parent container.</li>
-                                  <li>Must have <code>aria-modal="true"</code> on the parent container.</li>
+                                  <li>Must have <code>aria-modal="true"</code> on the parent container when the dialog traps focus.</li>
                                   <li>Should have an <code>H1</code> element with a unique ID attribute. "_____" should be the <code>&lt;h1&gt;</code>.</li>
                                   <li>Must have an accessible name. It is preferable to use <code>aria-labelledby</code> equal to the <code>H1</code>'s ID on the parent container instead of <code>aria-label</code>.</li>
                                 </ul>
@@ -311,7 +311,7 @@
                                 <h4>Dialog Focus:</h4>
                                 <ul>
                                   <li>Must get focus when launched. Send focus to the container with the <code>role="dialog"</code> that has a <code>tabindex="-1"</code>.</li>
-                                  <li>Must trap focus within the dialog while open.</li>
+                                  <li>Should trap focus within the dialog while open.</li>
                                   <li>Additionally, allow closing the dialog by pressing the Escape key (usability enhancement).</li>
                                   <li>When the dialog is closed, return focus to the element which triggered the dialog, unless the element has been removed from the page, in which case place focus on the next logical element.</li>
                                 </ul>                  
