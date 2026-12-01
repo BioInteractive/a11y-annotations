@@ -237,13 +237,13 @@
                               <div class="text-to-copy">
                                 <h3>Navigation</h3>
                                 <ul role="list">
-                                  <li>Must be contained in a <code>&lt;nav&gt;</code> element OR a sectioning element such as a <code>&lt;div&gt;</code> with <code>role="navigation"</code></li>
-                                  <li>If multiple navigation elements are present on a page, such as a Primary and a Utilities navigation component, each must provide additional 
+                                  <li>Is contained in a <code>&lt;nav&gt;</code> element OR a sectioning element such as a <code>&lt;div&gt;</code> with <code>role="navigation"</code></li>
+                                  <li>If multiple navigation elements are present on a page, such as a Primary and a Utilities navigation component, each provides additional 
                                     labeling for screen reader users. Add <code>aria-label="Primary"</code></li>
-                                  <li>If current page navigation link has visual indicator then it must also be programmatically determinable with <code>aria-current="page"</code>. The
-                                  visual indicator must have a minimum 3:1 contrast ratio with the adjacent colors and/or another non-color distinguishing visual indicator, such as bold text,
+                                  <li>If current page navigation link has visual indicator then it is also programmatically determinable with <code>aria-current="page"</code>. The
+                                  visual indicator has a minimum 3:1 contrast ratio with the adjacent colors and/or another non-color distinguishing visual indicator, such as bold text,
                                   an underline, a border, etc.</li>
-                                  <li>If navigation contains a list of links they should be in list markup <code>&lt;ul&gt;</code> and links must be keyboard navigable in <code>&lt;a&gt;</code> elements with valid href's and link purpose.</li>
+                                  <li>If navigation contains a list of links they should be in list markup <code>&lt;ul&gt;</code> and links are keyboard navigable in <code>&lt;a&gt;</code> elements with valid href's and link purpose.</li>
                                 </ul>
                               </div>
                               <div>
@@ -260,16 +260,16 @@
                                 <h3>Navigation Submenu Disclosure</h3>
                                 <h4>Submenu Button</h4>
                                 <ul role="list">
-                                  <li>Must be a <code>&lt;button&gt;</code> OR have <code>role="button"</code> and <code>tabindex="0"</code> and function equally with mouse and keyboard. (May need additional event handlers added)</code></li>
-                                  <li>Must have an accessible name "_____" may come from text content, an aria-label or sr-only text or an aria-labelledby referencing sr-only text.</li>
-                                  <li>Must have toggling <code>aria-expanded="true/false"</code> depending on expanded/collapsed states.</code></li>
+                                  <li>Is a <code>&lt;button&gt;</code> OR has <code>role="button"</code> and <code>tabindex="0"</code> and functions equally with mouse and keyboard. (May need additional event handlers added)</code></li>
+                                  <li>Has an accessible name "_____" may come from text content, an aria-label or sr-only text or an aria-labelledby referencing sr-only text.</li>
+                                  <li>Has toggling <code>aria-expanded="true/false"</code> depending on expanded/collapsed states.</code></li>
                                   <li>Should have <code>aria-controls</code> attribute equal to the ID of the container of the submenu it controls.</li>
                                 </ul>
                                 <h4>Submenu Panel</h4>
                                 <ul role="list">
-                                  <li>List of links must be in list markup</li>
-                                  <li>Each link must have a valid href, and the text content/name of the control should give the link purpose and reflect its destination.</code></li>
-                                  <li>The panel must collapse when focus leaves with forward and backwards tabbing navigation so it does not obscure other content.</li>
+                                  <li>List of links is in list markup</li>
+                                  <li>Each link has a valid href, and the text content/name of the control should give the link purpose and reflect its destination.</code></li>
+                                  <li>The panel collapses when focus leaves with forward and backwards tabbing navigation so it does not obscure other content.</li>
                                 </ul>
                               </div>
                               <div>
@@ -285,14 +285,14 @@
                               <div class="text-to-copy">
                                 <h3>Primary Mobile Navigation</h3>
                                 <ul role="list">
-                                  <li>Must be contained in a <code>&lt;nav&gt;</code> element OR container element such as a <code>&lt;div&gt;</code> must have <code>role="navigation"</code></li>
+                                  <li>Is contained in a <code>&lt;nav&gt;</code> element OR container element such as a <code>&lt;div&gt;</code> has <code>role="navigation"</code></li>
                                   <li>When multiple navigation elements are present on a page, such as a primary and a secondary navigation, we need to provide additional labeling for screen reader users. Add <code>aria-label="Primary"</code></li>
                                 </ul>
                                 <h4>Mobile Menu Button</h4>
                                 <ul role="list">
-                                  <li>Must be a <code>&lt;button&gt;</code> OR have <code>role="button"</code> and <code>tabindex="0"</code> and function equally with mouse and keyboard. (May need additional event handlers added)</code></li>
-                                  <li>Must have an accessible name "_____" may come from text content, an aria-label or sr-only text or an aria-labelledby referencing sr-only text.</li>
-                                  <li>Must have toggling <code>aria-expanded="true/false"</code> depending on expanded/collapsed states.</code></li>
+                                  <li>Is a <code>&lt;button&gt;</code> OR has <code>role="button"</code> and <code>tabindex="0"</code> and functions equally with mouse and keyboard. (May need additional event handlers added)</code></li>
+                                  <li>Has an accessible name "_____" may come from text content, an aria-label or sr-only text or an aria-labelledby referencing sr-only text.</li>
+                                  <li>Has toggling <code>aria-expanded="true/false"</code> depending on expanded/collapsed states.</code></li>
                                   <li>Should have <code>aria-controls</code> attribute equal to the ID of the container of the submenu it controls.</li>
                                 </ul>
                               </div>

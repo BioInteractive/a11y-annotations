@@ -174,10 +174,10 @@
                               <div class="text-to-copy">
                                 <h3>Form Labels, Autocomplete, and Instructions</h3>
                                 <ul role="list">
-                                  <li><strong>Form Controls</strong> must have a persistently visible <code class="code-tag">&lt;label&gt;</code> with a for/id association.</li>
-                                  <li>The <code class="code-tag">&lt;label&gt;</code> must identify if it is required with an (*) or the word (required).</li>
+                                  <li><strong>Form Controls</strong> have a persistently visible <code class="code-tag">&lt;label&gt;</code> with a for/id association.</li>
+                                  <li>The <code class="code-tag">&lt;label&gt;</code> identifies if it is required with an (*) or the word (required).</li>
                                   <li>Add appropriate <code>autocomplete</code> attributes to all fields requiring user specific information.</li>
-                                  <li><strong>Form Instructions</strong> must be provided if the <code class="code-tag">&lt;label&gt;</code> identifies that it is a required field with an asterisk (*).</li>
+                                  <li><strong>Form Instructions</strong> are provided if the <code class="code-tag">&lt;label&gt;</code> identifies that it is a required field with an asterisk (*).</li>
                                   <li>Provide instructions for context before the <code class="code-tag">&lt;form&gt;</code> "<em>Fields with an asterisk (*) are required.</em>" or inside the <code class="code-tag">&lt;form&gt;</code> with an aria-labelledby association.</li>
                                 </ul>
                               </div>
@@ -195,7 +195,7 @@
                               <div class="text-to-copy">
                                 <h3>Form Validation and User Notification</h3>
                                 <ul role="list">
-                                  <li><strong>Form Validation</strong> must be provided for all required form fields. Do not rely on HTML default error messaging.</li>
+                                  <li><strong>Form Validation</strong> is provided for all required form fields. Do not rely on HTML default error messaging.</li>
                                   <li>Make Errors Prominent: Upon form submission or when focus is on the incorrectly filled-in field, errors should be made highly visible to the user.</li>
                                   <li>Associate Error Messages: Utilize the <code>aria-describedby</code> attribute to programmatically associate each error message with the field in error. (The <code>aria-describedby</code> attribute should only be present when the error message is visible.)</li>
                                   <li>Explicit Field Identification: Error messages should explicitly identify the field that is in error to remove any ambiguity. Best practice is to start with the field name, for example "First Name is required".</li>
