@@ -236,7 +236,7 @@
                                 <h4>Dialog Role, Name, and Description:</h4>
                                 <ul>
                                   <li>Must use <code>role="alertdialog"</code> on the dialog container.</li>
-                                  <li>Must include <code>aria-modal="true"</code> to indicate modal behavior.</li>
+                                  <li>Must include <code>aria-modal="true"</code> to indicate modal behavior when the dialog traps focus.</li>
                                   <li>Must have <code>aria-labelledby</code> that points to the heading element inside the dialog.</li>
                                   <li>Should use <code>aria-describedby</code> to associate longer messages or warnings with the dialog.</li>
                                 </ul>
@@ -244,8 +244,8 @@
                                 <h4>Focus Management:</h4>
                                 <ul>
                                   <li>Focus must move to the first actionable element (usually a confirm/delete button) when opened.</li>
-                                  <li>Focus must be trapped inside the dialog while it is open.</li>
-                                  <li>Escape key must dismiss the dialog.</li>
+                                  <li>Focus should be trapped inside the dialog while it is open.</li>
+                                  <li>Escape key should dismiss the dialog.</li>
                                   <li>Focus must return to the triggering element after the dialog closes.</li>
                                 </ul>
                               </div>

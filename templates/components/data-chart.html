@@ -165,7 +165,7 @@
                       <div id="collapseNew" class="accordion-collapse collapse" aria-labelledby="headingNew" style="">
                         <div class="accordion-body">
                           <ul>
-                            <li><strong>Color Contrast:</strong> Ensure all chart elements, including text and graphical components, have a high color contrast ratio (at least 4.5:1) against the background. Utilize Figma plugins like "Contrast" to verify adequate color contrast.</li>
+                            <li><strong>Color Contrast:</strong> Ensure all chart elements, meet contrast requirements against the background. Text: at least 4.5:1 (3:1 for large text). Graphical elements such as bars, lines and markers: at least 3:1 (WCAG 1.4.11). Utilize Figma plugins like "Contrast" to verify adequate color contrast.</li>
                             <li><strong>Non-reliance on Color Alone:</strong> Do not rely solely on color to differentiate data. Use patterns, shapes, or text labels in addition to color. In Figma, apply different styles and layers to achieve this.</li>
                             <li><strong>Text Labels:</strong> Include clear and concise text labels for all significant parts of the chart, such as titles, axes, and data points. Ensure text layers are properly named and organized in Figma.</li>
                             <li><strong>Alternative Text:</strong> Provide alternative text descriptions for charts to make them accessible to screen reader users. This can be added in the design documentation or as annotations in Figma.</li>
@@ -214,7 +214,7 @@
                               <div class="text-to-copy">
                                 <h3>Data Chart Accessibility Checklist</h3>
                                 <ul>
-                                  <li>Must have sufficient color contrast (at least 4.5:1) for all text and graphical elements.</li>
+                                  <li>Text has a contrast ratio of at least 4.5:1 (3:1 for large text). Graphical elements such as bars, lines and markers have at least 3:1 (WCAG 1.4.11).</li>
                                   <li>Must use patterns, shapes, or text labels in addition to color to differentiate data.</li>
                                   <li>Must have clear and concise text labels for all significant parts of the chart (titles, axes, data points).</li>
                                   <li>Must provide alternative text descriptions for screen reader accessibility.</li>
@@ -278,7 +278,7 @@
                           <h3 id="data-chart-dev-notes" class="h4">Key Developer Considerations</h3>
                           <ul>
                             <li><strong>Accessible Name:</strong> Use <code>aria-labelledby</code> or <code>aria-label</code> to describe the chart and give it a programmatic name.</li>
-                            <li><strong>Color Contrast:</strong> Ensure all text, bars, lines, and labels meet at least 4.5:1 contrast ratio against the background.</li>
+                            <li><strong>Color Contrast:</strong> Ensure text and labels meet at least 4.5:1 (3:1 for large text), and bars, lines and markers meet at least 3:1 against the background (WCAG 1.4.11).</li>
                             <li><strong>Non-reliance on Color:</strong> Differentiate data using patterns, shapes, textures, or labels—not color alone.</li>
                             <li><strong>Text Descriptions:</strong> Use <code>aria-describedby</code> to associate the chart with a description that explains the data in plain language.</li>
                             <li><strong>ARIA Roles:</strong> Use <code>role="img"</code> for non-interactive charts, and ensure appropriate ARIA attributes are applied.</li>

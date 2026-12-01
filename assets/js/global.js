@@ -751,7 +751,7 @@ $(document).ready(function() {
         },        
         {
           title: "Sensory Characteristics",
-          url: "/a11y-annotations/templates/general/structure/sensory-characterists.html",
+          url: "/a11y-annotations/templates/general/structure/sensory-characteristics.html",
           description: "Ensure that instructions for interacting with content do not rely solely on sensory characteristics such as shape, size, visual location, orientation, or sound.",
           content: "The Sensory Characteristics guideline ensures that instructions are inclusive and do not rely solely on sensory cues like shape, size, color, or location. Instructions should use descriptive text to complement sensory information. Programmatically determinable descriptions and accessible names should be provided using semantic HTML and ARIA attributes. Relying solely on visual or sensory characteristics can create barriers for users with vision impairments, cognitive disabilities, or those relying on assistive technologies.",
           wcagCriteria: [
@@ -765,9 +765,9 @@ $(document).ready(function() {
           title: 'Target Size',
           url: '/a11y-annotations/templates/general/interactives/touch-target.html',
           description: 'Ensure sufficient target size for touch interactions.',
-          content: 'Touch targets must be at least 24 by 24 CSS pixels to meet WCAG 2.5.8, with a recommended size of 44 by 44 for better accessibility. Ensure spacing between targets to prevent accidental taps.',
+          content: 'Make touch targets at least 44 by 44 CSS pixels (HHMI best practice). WCAG 2.1 AA has no target size criterion. Ensure spacing between targets to prevent accidental taps.',
           wcagCriteria: [
-              { id: '2.5.8', description: 'Target Size - The target size for pointer inputs must be at least 24x24 CSS pixels, with 44x44 CSS pixels recommended as a best practice.' }
+              { id: '2.5.5', description: 'Target Size (WCAG 2.1 Level AAA, referenced by HHMI best practice) - Targets for pointer inputs are at least 44 by 44 CSS pixels.' }
           ]
         },
         {
@@ -1087,100 +1087,123 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 // Drag and Drop Pattern
-const list = document.getElementById('draggable-list');
-const liveRegion = document.getElementById('live-region');
-let draggedItem = null;
-let keyboardDragItem = null;
+// Keyboard pattern: Space or Enter picks up and drops, Arrow Up/Down moves, Escape cancels.
+// aria-grabbed and aria-dropeffect are deprecated in WAI-ARIA 1.1, so the grabbed state and
+// the new position are conveyed with visible styling and live region announcements instead.
+// The whole block is guarded so pages without the demo don't throw an error.
+const dragList = document.getElementById('draggable-list');
+if (dragList) {
+  const dragLiveRegion = document.getElementById('live-region');
+  let draggedItem = null;      // item moved with a mouse or touch
+  let keyboardDragItem = null; // item picked up with the keyboard
+  let startIndex = -1;         // starting position, used when Escape cancels
 
-// Mouse / Pointer Drag Events
-list.addEventListener('dragstart', (e) => {
-  if (e.target && e.target.nodeName === 'LI') {
-    draggedItem = e.target;
-    e.target.classList.add('dragging');
-    e.target.setAttribute('aria-grabbed', 'true');
+  // Helpers
+  const listItems = () => Array.from(dragList.querySelectorAll('li'));
+  const itemName = (li) => li.textContent.trim();
+  const position = (li) => `position ${listItems().indexOf(li) + 1} of ${listItems().length}`;
+
+  // Clear the live region first so a repeated message is announced again
+  const announce = (message) => {
+    dragLiveRegion.textContent = '';
+    window.setTimeout(() => { dragLiveRegion.textContent = message; }, 50);
+  };
+
+  const endKeyboardDrag = () => {
+    keyboardDragItem.classList.remove('dragging');
+    keyboardDragItem = null;
+    startIndex = -1;
+  };
+
+  // Mouse / touch drag events
+  dragList.addEventListener('dragstart', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    draggedItem = li;
+    li.classList.add('dragging');
     e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', e.target.id);
-  }
-});
+    e.dataTransfer.setData('text/plain', li.id);
+  });
 
-list.addEventListener('dragend', (e) => {
-  if (draggedItem) {
+  dragList.addEventListener('dragend', () => {
+    if (!draggedItem) return;
     draggedItem.classList.remove('dragging');
-    draggedItem.setAttribute('aria-grabbed', 'false');
+    listItems().forEach((li) => li.classList.remove('dragover'));
     draggedItem = null;
-  }
-});
+  });
 
-list.addEventListener('dragover', (e) => {
-  e.preventDefault(); // Allow drop
-  if (e.target && e.target.nodeName === 'LI') {
-    e.target.classList.add('dragover');
-  }
-});
+  dragList.addEventListener('dragover', (e) => {
+    e.preventDefault(); // allow drop
+    const li = e.target.closest('li');
+    if (li && li !== draggedItem) li.classList.add('dragover');
+  });
 
-list.addEventListener('dragleave', (e) => {
-  if (e.target && e.target.nodeName === 'LI') {
-    e.target.classList.remove('dragover');
-  }
-});
+  dragList.addEventListener('dragleave', (e) => {
+    const li = e.target.closest('li');
+    if (li) li.classList.remove('dragover');
+  });
 
-list.addEventListener('drop', (e) => {
-  e.preventDefault();
-  if (e.target && e.target.nodeName === 'LI' && draggedItem) {
-    e.target.classList.remove('dragover');
-    const rect = e.target.getBoundingClientRect();
-    const offset = e.clientY - rect.top;
-    if (offset > rect.height / 2) {
-      e.target.parentNode.insertBefore(draggedItem, e.target.nextSibling);
-    } else {
-      e.target.parentNode.insertBefore(draggedItem, e.target);
-    }
-    liveRegion.textContent = `${draggedItem.textContent} moved.`;
-  }
-});
-
-// Keyboard Interaction: Use Enter/Space to pick up/drop and Arrow Up/Down to move
-list.addEventListener('keydown', (e) => {
-  const currentItem = e.target;
-  if (currentItem.nodeName !== 'LI') return;
-
-  // Start or drop keyboard drag mode
-  if (e.key === 'Enter' || e.key === ' ') {
+  dragList.addEventListener('drop', (e) => {
     e.preventDefault();
-    // Toggle selection
-    if (!keyboardDragItem) {
-      // Pick up the item for keyboard dragging
-      keyboardDragItem = currentItem;
-      keyboardDragItem.classList.add('dragging');
-      keyboardDragItem.setAttribute('aria-grabbed', 'true');
-      liveRegion.textContent = `${keyboardDragItem.textContent} picked up. Use arrow keys to move.`;
-    } else {
-      // Drop the item
-      keyboardDragItem.classList.remove('dragging');
-      keyboardDragItem.setAttribute('aria-grabbed', 'false');
-      liveRegion.textContent = `${keyboardDragItem.textContent} dropped.`;
-      keyboardDragItem = null;
-    }
-  }
+    const target = e.target.closest('li');
+    if (!target || !draggedItem || target === draggedItem) return;
+    target.classList.remove('dragover');
+    // Drop above or below the target depending on where the pointer is
+    const rect = target.getBoundingClientRect();
+    const dropAfter = e.clientY - rect.top > rect.height / 2;
+    dragList.insertBefore(draggedItem, dropAfter ? target.nextSibling : target);
+    announce(`${itemName(draggedItem)} moved to ${position(draggedItem)}.`);
+  });
 
-  // If in keyboard drag mode, use arrow keys to move the item
-  if (keyboardDragItem) {
-    if (e.key === 'ArrowDown') {
+  // Keyboard interaction
+  dragList.addEventListener('keydown', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+
+    // Pick up or drop
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      const nextSibling = keyboardDragItem.nextElementSibling;
-      if (nextSibling) {
-        keyboardDragItem.parentNode.insertBefore(keyboardDragItem, nextSibling.nextElementSibling);
-        keyboardDragItem.focus();
-        liveRegion.textContent = `${keyboardDragItem.textContent} moved down.`;
+      if (!keyboardDragItem) {
+        keyboardDragItem = li;
+        startIndex = listItems().indexOf(li);
+        li.classList.add('dragging');
+        announce(`${itemName(li)} grabbed, ${position(li)}. Use the Up and Down Arrow keys to move it. Press Space or Enter to drop, or Escape to cancel.`);
+      } else {
+        const dropped = keyboardDragItem;
+        endKeyboardDrag();
+        announce(`${itemName(dropped)} dropped at ${position(dropped)}.`);
       }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prevSibling = keyboardDragItem.previousElementSibling;
-      if (prevSibling) {
-        keyboardDragItem.parentNode.insertBefore(keyboardDragItem, prevSibling);
-        keyboardDragItem.focus();
-        liveRegion.textContent = `${keyboardDragItem.textContent} moved up.`;
-      }
+      return;
     }
-  }
-});
+
+    if (!keyboardDragItem) return;
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      // Move one position
+      e.preventDefault();
+      const down = e.key === 'ArrowDown';
+      const sibling = down ? keyboardDragItem.nextElementSibling : keyboardDragItem.previousElementSibling;
+      if (!sibling) {
+        announce(`${itemName(keyboardDragItem)} is already at ${position(keyboardDragItem)}.`);
+        return;
+      }
+      dragList.insertBefore(keyboardDragItem, down ? sibling.nextElementSibling : sibling);
+      keyboardDragItem.focus(); // moving a node can drop focus in some browsers
+      announce(`${itemName(keyboardDragItem)} moved to ${position(keyboardDragItem)}.`);
+    } else if (e.key === 'Escape') {
+      // Cancel: return the item to where it started
+      e.preventDefault();
+      const item = keyboardDragItem;
+      const others = listItems().filter((x) => x !== item);
+      dragList.insertBefore(item, others[startIndex] || null);
+      item.focus();
+      endKeyboardDrag();
+      announce(`Move canceled. ${itemName(item)} returned to ${position(item)}.`);
+    } else if (e.key === 'Tab') {
+      // Leaving the list drops the item where it is
+      const dropped = keyboardDragItem;
+      endKeyboardDrag();
+      announce(`${itemName(dropped)} dropped at ${position(dropped)}.`);
+    }
+  });
+}

@@ -330,10 +330,10 @@
                                 <h3>Tabs with Manual Activation</h3>
                                 <ul>
                                   <li>Must have <code>role="tablist"</code> on containing element</li>
-                                  <li>Must have <code>aria-labelledby</code> equal to the unique ID of the heading element giving the tablist an accessible name of "..."</li>
+                                  <li>Should have <code>aria-labelledby</code> equal to the unique ID of the heading element giving the tablist an accessible name of "..."</li>
                                   <li>Must have <code>role="tab"</code> on each tab <code>button</code></li>
                                   <li>Place focus on the first active tab when navigating with the keyboard Tab key.</li>
-                                  <li>Must have <code>tabindex="-1"</code> on all non-active tabs to allow for arrow roving tabindex navigation within the tablist.</li>
+                                  <li>Should have <code>tabindex="-1"</code> on all non-active tabs to allow for arrow roving tabindex navigation within the tablist.</li>
                                   <li>Must have toggling <code>aria-selected="true/false"</code> to active/non-active tab buttons</li>
                                   <li>Add <code>aria-controls</code> to each button equal to the unique ID of the tabpanel the button controls</li>
                                   <li>Must have <code>role="tabpanel"</code> to each panel and an <code>aria-labelledby</code> equal to the unique ID of the button that controls the panel.</li>

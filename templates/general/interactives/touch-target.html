@@ -52,7 +52,7 @@
                         <div class="accordion-body">
                     
                           <p>
-                            <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener noreferrer">2.5.8 Target Size (Minimum)</a> requires that touch targets (e.g., buttons, links, icons) are at least 24 by 24 CSS pixels in size. This helps users with limited motor control avoid accidental taps and improves usability across a range of devices.
+                            HHMI requires touch targets (e.g., buttons, links, icons) to be at least 44 by 44 CSS pixels as a best practice. WCAG 2.1 Level AA has no target size criterion. For reference, WCAG 2.1 <a href="https://www.w3.org/WAI/WCAG21/Understanding/target-size.html" target="_blank" rel="noopener noreferrer">2.5.5 Target Size</a> (Level AAA) sets 44 by 44 CSS pixels, and WCAG 2.2 <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener noreferrer">2.5.8 Target Size (Minimum)</a> (Level AA) sets 24 by 24 CSS pixels. Larger targets help users with limited motor control avoid accidental taps and improve usability across a range of devices.
                           </p>
                     
                           <h3>Briefing and Intent</h3>
@@ -70,8 +70,8 @@
                     
                           <h3>Key Requirements</h3>
                           <ul class="fancy-checklist">
-                            <li>All touch targets should be at least <strong>24px by 24px</strong> in size (WCAG 2.2 minimum).</li>
-                            <li><strong>HHMI Best Practice:</strong> Aim for a minimum target size of <strong>44px by 44px</strong> for improved accessibility and usability.</li>
+                            <li><strong>HHMI Best Practice:</strong> All touch targets should be at least <strong>44px by 44px</strong> in size.</li>
+                            <li>For reference only: WCAG 2.2 criterion 2.5.8 sets a <strong>24px by 24px</strong> minimum. It is not part of the WCAG 2.1 Level AA standard.</li>
                             <li>Touch targets must not overlap or be placed too close to one another unless spacing prevents accidental activation.</li>
                             <li>If a small target is used, an alternative method of performing the same action with a larger control should be available on the same screen.</li>
                             <li>Targets embedded inline (e.g., links inside sentences) must still be reasonably sized and visually distinguishable.</li>
@@ -107,7 +107,7 @@
                         <div class="accordion-body">
                           <h3>Designing for Target Size</h3>
                           <ul role="list">
-                            <li><strong>Use a minimum target size of 44 x 44 CSS pixels:</strong> Although WCAG 2.1 requires a minimum of 24 x 24 pixels, HHMI recommends using at least 44 x 44 pixels for all interactive elements to improve usability, especially on touch devices.</li>
+                            <li><strong>Use a minimum target size of 44 x 44 CSS pixels:</strong> WCAG 2.1 AA has no minimum target size. HHMI requires at least 44 x 44 CSS pixels as a best practice for all interactive elements to improve usability, especially on touch devices.</li>
                             <li><strong>Apply this standard to all interactive elements:</strong> This includes buttons, text links, icons, checkboxes, radio buttons, and form inputs. Even if the visual design is smaller, ensure the clickable or tappable area meets the 44 x 44 minimum through padding or spacing.</li>
                             <li><strong>Ensure sufficient spacing between elements:</strong> Avoid placing interactive elements too close together. Providing adequate space between targets reduces the chance of accidental taps and supports users with limited dexterity.</li>
                             <li><strong>Test and document touch targets in Figma:</strong> Use frames or layout grids to ensure your design components meet the minimum sizing. Consider using 44 x 44 pixel placeholder shapes as guides when designing controls.</li>
