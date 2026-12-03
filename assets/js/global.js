@@ -724,7 +724,7 @@ $(document).ready(function() {
         },
         {
           title: 'Pointer Cancellation',
-          url: '/a11y-annotations/templates/general/interactives/pointer-cancelation.html',
+          url: '/a11y-annotations/templates/general/interactives/pointer-cancellation.html',
           description: 'Ensure functions operated by a single pointer are designed to prevent accidental activation by offering mechanisms to abort, undo, or reverse actions.',
           content: 'The Pointer Cancellation guideline ensures that functions activated by a single pointer (e.g., mouse or touch) are designed to minimize accidental activation. Functions should not be executed on the down-event unless essential, and mechanisms must be provided to abort the action before completion, undo the action after completion, or reverse the outcome of the preceding down-event upon releasing the pointer. These measures ensure that users, including those with motor disabilities, can interact with web content confidently and accurately without triggering unintended actions.',
           wcagCriteria: [

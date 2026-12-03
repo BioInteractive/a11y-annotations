@@ -159,6 +159,10 @@
                             <p>
                               <strong>Important:</strong> Use <code>role="application"</code> carefully and only on the drag-and-drop container. Be sure to provide clear screen reader instructions (e.g., using an <code>aria-describedby</code> hint or persistent live region) and test thoroughly across NVDA, JAWS, and VoiceOver to avoid breaking screen reader navigation elsewhere on the page.
                             </p>
+                            <!-- Specialist sign-off on the two deliberate ARIA choices (added Dec 2026 after the punch list review) -->
+                            <p>
+                              <strong>Accessibility specialist review:</strong> <code>role="application"</code> on the drag-and-drop container and <code>aria-live="assertive"</code> for move announcements are deliberate choices, reviewed and approved by HHMI's accessibility specialist and tested with NVDA (December 2026). The live region is assertive because each move answers a key the user just pressed, so the announcement should not wait behind other speech.
+                            </p>
                           </section>                         
 
                           <div class="space-large"></div>
